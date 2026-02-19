@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";
+import bodyParser from "body-parser";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -11,7 +12,7 @@ const PORT = 3000;
 
 dotenv.config();
 app.use(express.static(path.join(__dirname, "public")));
-
+app.use(bodyParser.urlencoded({ extended: true }));
 app.set("view engine", "ejs");
 
 // API Test
@@ -62,16 +63,24 @@ async function callAI(topic) {
     }
   }
 
-  console.log("🚀 ~ callAI ~ response:", response);
   return response;
 }
-
+let lastArticle = null;
 app.get("/", (req, res) => {
   try {
   } catch (error) {
     console.log("An error occurred: ", error);
   }
-  res.render("index");
+  res.render("index", { article: lastArticle });
+});
+
+app.post("/submit", async (req, res) => {
+  const title = req.body.title;
+  const response = await callAI(title);
+
+  lastArticle = response;
+
+  res.redirect("/");
 });
 
 app.listen(PORT, (req, res) => {

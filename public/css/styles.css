@@ -1,9 +1,11 @@
-@import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap");
 
---root {
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+:root {
   --ui-font: "Merriweather";
   --article-font: "Source Serif 4";
-  --primary-color: #0f172a;
+  --primary-color: black;
   --secondary-color: #e5e7eb;
   --accent-color: #6366f1;
   --highlight-color: #38bdf8;
@@ -16,14 +18,68 @@
   box-sizing: border-box;
 }
 body {
-  background: var(--background-color);
+  background-color: var(--background-color);
 }
 .main {
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
+  gap: 20vh;
   align-items: center;
   min-height: 100vh;
   width: 100%;
   font-family: var(--ui-font);
+}
+.top {
+  width: 100%;
+}
+.header {
+  text-align: center;
+  width: 100%;
+  font-family: "Poppins", cursive;
+  font-size: 30px;
+  padding: 5px;
+  letter-spacing: 2px;
+  color: var(--primary-color);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.catchphrase {
+  color: black;
+  font-size: 25px;
+  font-family: var(--ui-font);
+}
+form {
+  border: none;
+  width: 70%;
+  margin: 0 auto;
+  display: flex;
+  height: 4rem;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+form input {
+  width: 85%;
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+  border: none;
+  font-size: 1.6rem;
+  padding: 5px 10px;
+}
+form input:active {
+  border: none;
+}
+form button {
+  width: 15%;
+  background-color: var(--primary-color);
+  border: none;
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+  cursor: pointer;
+}
+form button:hover svg {
+  transform: rotate(360deg);
+}
+button svg {
+  height: 2.5rem;
+  width: 2.5rem;
+  transition: all 1.5s ease-in-out;
 }
