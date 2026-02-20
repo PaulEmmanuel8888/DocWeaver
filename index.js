@@ -25,7 +25,7 @@ const openrouter = new OpenRouter({
 async function callAI(topic) {
   const stream = await openrouter.chat.send({
     chatGenerationParams: {
-      model: "openrouter/aurora-alpha",
+      model: "stepfun/step-3.5-flash:free",
       messages: [
         {
           role: "user",
@@ -33,11 +33,9 @@ async function callAI(topic) {
 
             Follow EXACTLY this structure and formatting rules:
 
-            Use the tags #TITLE, #INTRO, #HEADING, and #CONCLUSION
+            Use HTML styling like h1 h2 and bullet points when needed.
 
             Each section must start on a new line
-
-            Do NOT use markdown, bullets, or asterisks
 
             Write at least 200 words
 

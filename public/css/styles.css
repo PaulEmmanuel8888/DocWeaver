@@ -83,3 +83,21 @@ button svg {
   width: 2.5rem;
   transition: all 1.5s ease-in-out;
 }
+.output {
+  width: 80%;
+  margin: 10px 20px;
+  padding: 10px 30px;
+  background-color: #fff;
+  border: 2px dotted gray;
+  border-radius: 10px;
+}
+.output :is(h1, h2, h3) {
+  text-align: center;
+  margin: 5px 0;
+}
+.output p {
+  padding: 5px 0px;
+}
+.output li {
+  margin: 10px 0px;
+}
