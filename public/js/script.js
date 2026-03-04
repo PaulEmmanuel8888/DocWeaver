@@ -44,4 +44,59 @@ document.addEventListener("DOMContentLoaded", () => {
 
   outputDiv.innerHTML = renderAIArticle(rawText);
   outputDiv.contentEditable = true;
+
+  const pdfBtn = document.getElementById("export-pdf");
+  const textBtn = document.getElementById("export-text");
+  const htmlBtn = document.getElementById("export-html");
+
+  pdfBtn?.addEventListener("click", processPDF);
+  textBtn?.addEventListener("click", processText);
+  htmlBtn?.addEventListener("click", processHTML);
+
+  function processPDF() {
+    const { jsPDF } = window.jspdf;
+
+    const doc = new jsPDF();
+
+    const textContent = outputDiv.innerText;
+
+    const lines = doc.splitTextToSize(textContent, 180);
+
+    doc.text(lines, 10, 10);
+
+    doc.save("document.pdf");
+  }
+  function processText() {
+    const textContent = outputDiv.innerText;
+
+    const blob = new Blob([textContent], { type: "text/plain" });
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "document.txt";
+
+    link.click();
+  }
+  function processHTML() {
+    const htmlContent = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <title>Exported Document</title>
+    </head>
+    <body>
+      ${outputDiv.innerHTML}
+    </body>
+    </html>
+    `;
+
+    const blob = new Blob([htmlContent], { type: "text/html" });
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "document.html";
+
+    link.click();
+  }
 });

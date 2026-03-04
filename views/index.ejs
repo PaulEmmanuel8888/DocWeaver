@@ -57,8 +57,15 @@
       </form>
       <% if (article !== null) { %>
         <div id="output" class="output"><%= article %></div>
+        <div class="export-buttons-div">
+          <button class="export-button" id="export-pdf">Export As PDF</button>
+          <button class="export-button"  id="export-text">Export As Plain Text</button>
+          <button class="export-button"  id="export-html">Export As HTML</button>
+        </div>
       <% } %>
     </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
     <script defer src="/js/script.js"></script>
   </body>
 </html>
